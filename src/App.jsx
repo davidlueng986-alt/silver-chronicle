@@ -3,31 +3,36 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Dither from './motion/Dither.jsx'
-import Grain from './motion/Grain.jsx'
-import MercuryTracer from './motion/MercuryTracer.jsx'
-import MuseumFrame from './motion/MuseumFrame.jsx'
-import { nextScene, plate } from './motion/timeline.js'
 import { useLenis, usePrefersReducedMotion } from './motion/useLenis.js'
-import S01 from './scenes/S01.jsx'
-import S02 from './scenes/S02.jsx'
-import S03 from './scenes/S03.jsx'
-import S04 from './scenes/S04.jsx'
-import S05 from './scenes/S05.jsx'
-import S06 from './scenes/S06.jsx'
+import {
+  ASSETS,
+  WINDOWS,
+  localProgress,
+  nextPlates,
+  preloadUrl,
+  thresholdBeat,
+} from './camera/rig.js'
+import PictureFrame from './stage/PictureFrame.jsx'
+import A1Macro from './shots/A1_Macro.jsx'
+import A2Follow from './shots/A2_Follow.jsx'
+import A3River from './shots/A3_River.jsx'
+import A4ScrollOpen from './shots/A4_ScrollOpen.jsx'
+import B1History from './shots/B1_History.jsx'
+import B2Valley from './shots/B2_Valley.jsx'
+import B3Sediment from './shots/B3_Sediment.jsx'
+import B4FishTide from './shots/B4_FishTide.jsx'
+import B5Threshold from './shots/B5_Threshold.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const POSTER = [
-  'silver_s01_omen_v01.jpg',
-  'silver_s02_history_v01.jpg',
+const BOOT = [
+  ASSETS.drop,
+  ASSETS.frame,
+  ASSETS.dropHero,
+  ASSETS.river,
+  ASSETS.scroll,
+  ASSETS.s02,
 ]
-
-function preload(file) {
-  if (!file) return
-  const img = new Image()
-  img.decoding = 'async'
-  img.src = plate(file)
-}
 
 export default function App() {
   const stageRef = useRef(null)
@@ -36,7 +41,7 @@ export default function App() {
   useLenis(reduced)
 
   useEffect(() => {
-    POSTER.forEach(preload)
+    BOOT.forEach(preloadUrl)
   }, [])
 
   useEffect(() => {
@@ -44,7 +49,7 @@ export default function App() {
   }, [progress])
 
   useEffect(() => {
-    nextScene(progress).forEach(preload)
+    nextPlates(progress).forEach(preloadUrl)
   }, [progress])
 
   useGSAP(
@@ -68,19 +73,24 @@ export default function App() {
     { scope: stageRef, dependencies: [reduced] },
   )
 
+  const b5 = localProgress(progress, WINDOWS.B5[0], WINDOWS.B5[1])
+  const pullback = thresholdBeat(b5, reduced).pullback
+
   return (
     <div className="stage" ref={stageRef}>
       <div className="pin">
-        <S01 progress={progress} reduced={reduced} />
-        <S02 progress={progress} reduced={reduced} />
-        <S03 progress={progress} reduced={reduced} />
-        <S04 progress={progress} reduced={reduced} />
-        <S05 progress={progress} reduced={reduced} />
-        <S06 progress={progress} reduced={reduced} />
-        <MercuryTracer progress={progress} reduced={reduced} />
-        <Dither progress={progress} reduced={reduced} />
-        <MuseumFrame />
-        <Grain />
+        <PictureFrame pullback={pullback} reduced={reduced}>
+          <A1Macro progress={progress} reduced={reduced} />
+          <A2Follow progress={progress} reduced={reduced} />
+          <A3River progress={progress} reduced={reduced} />
+          <A4ScrollOpen progress={progress} reduced={reduced} />
+          <B1History progress={progress} reduced={reduced} />
+          <B2Valley progress={progress} reduced={reduced} />
+          <B3Sediment progress={progress} reduced={reduced} />
+          <B4FishTide progress={progress} reduced={reduced} />
+          <B5Threshold progress={progress} reduced={reduced} />
+          <Dither progress={progress} reduced={reduced} />
+        </PictureFrame>
       </div>
     </div>
   )

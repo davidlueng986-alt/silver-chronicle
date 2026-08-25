@@ -25,7 +25,7 @@ export function useLenis(reduced) {
     if (reduced) return undefined
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.08,
       wheelMultiplier: 0.92,
       smoothWheel: true,
       touchMultiplier: 1,

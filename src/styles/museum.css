@@ -1,12 +1,16 @@
 :root {
   --press: #171713;
-  --indigo: #15284A;
-  --umber: #6D402B;
-  --parchment: #C8B98F;
-  --gold: #B09A61;
-  --mercury: #D5DCE0;
-  --teal: #54766E;
-  --frame: 5.3%;
+  --indigo: #15284a;
+  --umber: #6d402b;
+  --parchment: #c8b98f;
+  --gold: #b09a61;
+  --mercury: #d5dce0;
+  --teal: #54766e;
+  --film: #080807;
+  --hole-l: 0.228125;
+  --hole-t: 0.2125;
+  --hole-w: 0.54765625;
+  --hole-h: 0.55833333;
 }
 
 *,
@@ -42,7 +46,7 @@ body {
 
 .stage {
   position: relative;
-  height: 700vh;
+  height: 1000vh;
   background: var(--press);
 }
 
@@ -53,13 +57,75 @@ body {
   overflow: clip;
   background: var(--press);
   user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.scene {
+.picture-frame {
+  position: relative;
+  width: min(84vw, calc(78vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.film-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--film);
+  isolation: isolate;
+  z-index: 1;
+}
+
+.film-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mercury) 7%, transparent),
+    transparent 16%,
+    transparent 78%,
+    rgba(0, 0, 0, 0.22)
+  );
+}
+
+.frame-front {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  width: calc(100% / var(--hole-w));
+  height: calc(100% / var(--hole-h));
+  left: calc(100% * (-1 * var(--hole-l) / var(--hole-w)));
+  top: calc(100% * (-1 * var(--hole-t) / var(--hole-h)));
+  max-width: none;
+  object-fit: fill;
+}
+
+.shot {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+.shot-dark {
+  background: var(--film);
+}
+
+.void-plate {
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(ellipse at 48% 42%, #12110f 0%, var(--film) 62%);
+  will-change: transform;
 }
 
 .plate {
@@ -70,25 +136,38 @@ body {
   display: block;
   pointer-events: none;
   -webkit-user-drag: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.plate-over {
+  position: absolute;
+  inset: 0;
+}
+
+.mask-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-rig {
+  position: absolute;
+  inset: 0;
   will-change: transform;
 }
 
-.tracer-layer {
+.drop-sprite {
   position: absolute;
-  inset: 0;
+  z-index: 6;
+  width: auto;
+  max-height: 78%;
+  object-fit: contain;
   pointer-events: none;
-  z-index: 10;
-  will-change: transform, opacity;
-}
-
-.tracer-layer svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.tracer-layer path {
-  vector-effect: non-scaling-stroke;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform, top, height, opacity;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
 }
 
 .dither-layer {
@@ -99,93 +178,6 @@ body {
   mix-blend-mode: multiply;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-}
-
-.museum-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-}
-
-.museum-frame .mat-t,
-.museum-frame .mat-b,
-.museum-frame .mat-l,
-.museum-frame .mat-r {
-  position: absolute;
-  background: var(--press);
-}
-
-.museum-frame .mat-t {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--frame);
-}
-
-.museum-frame .mat-b {
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: var(--frame);
-}
-
-.museum-frame .mat-l {
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: var(--frame);
-}
-
-.museum-frame .mat-r {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--frame);
-}
-
-.museum-frame .hairline {
-  position: absolute;
-  inset: var(--frame);
-  border: 1px solid color-mix(in srgb, var(--mercury) 22%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--press) 55%, transparent);
-}
-
-.museum-frame .tick {
-  position: absolute;
-  background: color-mix(in srgb, var(--mercury) 28%, transparent);
-}
-
-.museum-frame .tick-t,
-.museum-frame .tick-b {
-  left: 50%;
-  width: 12px;
-  height: 1px;
-  margin-left: -6px;
-}
-
-.museum-frame .tick-t {
-  top: var(--frame);
-}
-
-.museum-frame .tick-b {
-  bottom: var(--frame);
-}
-
-.museum-frame .tick-l,
-.museum-frame .tick-r {
-  top: 50%;
-  width: 1px;
-  height: 12px;
-  margin-top: -6px;
-}
-
-.museum-frame .tick-l {
-  left: var(--frame);
-}
-
-.museum-frame .tick-r {
-  right: var(--frame);
 }
 
 .grain {
@@ -201,7 +193,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .plate,
-  .tracer-layer {
+  .drop-sprite,
+  .void-plate,
+  .scroll-rig,
+  .picture-frame {
     will-change: auto;
   }
 }

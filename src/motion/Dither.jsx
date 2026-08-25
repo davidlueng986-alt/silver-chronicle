@@ -45,7 +45,7 @@ export default function Dither({ progress, reduced }) {
     const { width: w, height: h } = canvas
     if (!w || !h) return
 
-    const local = localProgress(progress, 0.46, 0.69)
+    const local = localProgress(progress, 0.66, 0.78)
     const gate = smoothstep(0.3, 0.38, local) * (1 - smoothstep(0.52, 0.62, local))
     if (gate < 0.01 || reduced) {
       ctx.clearRect(0, 0, w, h)
