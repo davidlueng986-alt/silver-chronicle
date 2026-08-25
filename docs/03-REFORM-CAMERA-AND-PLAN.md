@@ -1,7 +1,7 @@
 # Reform: camera, sequence, and how we finish it
 
 **Date:** 26 August 2026  
-**Status:** this document **replaces** the old “dead camera + SVG white line + full-bleed stills” engine. The human’s feedback is now the north star.
+**Status:** **SUPERSEDED by `docs/04-V3-PLAN.md`.** Keep for history. The gilt gallery frame and `river_silver_v01.jpg` night blob were **wrong reads** of the human. Fish-tide and Photopea-extract habits in this file are still useful.
 
 **Why this exists:** v1 looked like six posters crossfading with a white scribble on top. Pear.no feels like cinema because the *shot* is designed. We were scaling JPEGs. This file is the shot list, the new mercury language, the frame, the resolution bar, and the orchestrator/subagent loop until it is actually mind-blowing.
 

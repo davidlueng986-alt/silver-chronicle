@@ -1,6 +1,8 @@
 # Original prompts + what has already happened
 
-**Purpose of this file:** survive context limits. This is a factual log of what the human asked and what the orchestrator already did. It is not a style guide. For how to continue, read `01-HANDOFF-FOR-OTHER-AIS.md`.
+**Purpose of this file:** survive context limits. This is a factual log of what the human asked and what the orchestrator already did. It is not a style guide.
+
+**START HERE if you are a new agent:** repo `README.md`, then `docs/04-V3-PLAN.md`. This log is the conversation. `01-HANDOFF-FOR-OTHER-AIS.md` is partly stale vs v3 (gilt frame, night-blob river).
 
 **Repo:** https://github.com/davidlueng986-alt/silver-chronicle  
 **Local path:** `C:\Users\daive\Desktop\silver-chronicle`  
@@ -183,12 +185,62 @@ Forbidden in brief: face/mouth/blink/speech/walk, multiple figures moving, swimm
 ## Explicit non-goals that still stand
 
 - Not the iGEM wiki HTML. This is a **test / showreel site** for the animation.
-- No image-to-video, no MP4/WebM as the main experience.
 - No human-health sequence (`rId60.jpg` is radioactive).
 - No invented biotech claims, gene circuits, team logos, or molecular models in S06.
+- A single mp4 as the **scroll driver** is still a bad idea (breaks reverse). GSAP/CSS video-*effects* and optional Imagine clips as textures were **allowed from Turn 6**.
 
 ---
 
 ## Primary goal (repeat until it hurts)
 
-A **mind-blowing, non-AI-slop, museum-grade immersive scroll animation**. If a rule in the Word file, the old plan, or this log blocks that, **break the rule**. Keep the story, keep no-video, keep no-health-horror, keep no-bitten-discs. Everything else is negotiable in favor of craft.
+A **mind-blowing, non-AI-slop, museum-grade immersive scroll animation**. If a rule in the Word file, the old plan, or this log blocks that, **break the rule**. Keep the story, keep no-health-horror, keep no-bitten-discs. Everything else is negotiable in favor of craft.
+
+---
+
+## Turns after the first docs push
+
+### Turn 4 — orchestrator only, subagents do the work
+
+Human: parent must **only delegate and review**; always use subagents; give them more context. Continue.
+
+What happened: engine subagents hung on `npm create vite` (killed, rewritten). SVG tracers + grain shipped then **rejected**. Imagine plates for S01–S06. Local Vite+GSAP v1 with **white SVG mercury path**. GitHub repo filled with engine + art.
+
+### Turn 5 — seven-point kill of v1
+
+Human feedback (abridged):
+
+1. You did not use **Photopea MCP** for layout.
+2. SVG is trash (white line). Prefer a **generated photo of a silver river**.
+3. Fish: on scroll, mercury **colour rises through the body** (bioaccumulation).
+4. Opening: camera follows a **water-drop-shaped silver droplet**, then to silver river, then a **picture scroll that unrolls**, then later stuff.
+5. Camera not mind-blowing vs pear.no; Hollywood.
+6. Add a picture frame; full screen is not okay to view.
+7. Resolution too low.
+
+Also: video *effects* allowed (Photopea extract + GSAP/CSS). Generate any missing Imagine assets. Audit until mind-blowing. **Write** the reformed camera + plan.
+
+What happened: `docs/03-REFORM-CAMERA-AND-PLAN.md`. Photopea used (frame hole, 3840 PSD, drop key). Imagine: drop, gilt frame, night mercury-blob river, crate-scroll, fish mercury stain. v2 engine: gilt frame chrome, A1–B5 shots. Browser audit: frame yes, SVG gone, fish tide yes; drop bite; A4 paste; follow-cam sticker; 1280px.
+
+**Director later learned #2 and #6 were misread** — see Turn 8.
+
+### Turn 6 — only subagents write code
+
+Continue as tech lead. Subagents built v2 framed engine.
+
+### Turn 7 — punch list on v2
+
+Larger A1 drop, harder A2 travel, A4 mural clipped to scroll paper, fish tide on flesh. Commit `c0f60ab`. Audit: those four mostly pass; still not Hollywood.
+
+### Turn 8 — pack context + correct frame + correct river + true opening (THIS TURN)
+
+Human:
+
+- Pack conversation + data to GitHub; **README so another agent can 100% catch up**.
+- Frame style = screenshot `Pictures/Screenshots/螢幕擷取畫面 2026-08-26 053611123.png` (copied to `docs/references/pear-no-side-gutters-circled.png`). **Red ovals = left/right gutters of a full-viewport painting.** Do **not** visit pear.no again.
+- “Silver river” = the river/path of the **original white SVG**, not `river_silver_v01.jpg`.
+- Droplet **falls a few seconds** → historical scroll **appears** → camera **moves to** the unrollable scroll → **slowly unrolls** → later stuff.
+- Camera still bad; **don’t limit to these few photos**; think out of the box.
+- Unfinished defects remain (bite, A4 perspective, no motion blur/DOF, 1280px).
+- Deeply think and **write a plan document**.
+
+**v3 plan:** `docs/04-V3-PLAN.md`. This is now the north star.

@@ -1,4 +1,12 @@
-# Engine notes — v2 (framed film)
+# Engine notes — v2 (gilt frame) — **stale vs v3**
+
+**v3 plan (`docs/04-V3-PLAN.md`) kills this chrome:** the oak+gold `frame_front.png` postage stamp is **not** pear.no. Pear.no = full-viewport painting with **side gutters** (see `docs/references/pear-no-side-gutters-circled.png`). Silver river is **not** `river_silver_v01.jpg`; it is mercury painted on the old SVG path on S02/S03.
+
+The rest of this file describes **what the code on `main` actually does today**, so you can delete/replace it on purpose.
+
+---
+
+# Engine notes — v2 (gilt frame, current code)
 
 Vite + React 19 + GSAP ScrollTrigger + Lenis. One sticky pin. Reverse scroll undoes every camera, clip, mask, and fade because all of them are functions of a single `progress` in `[0, 1]`.
 

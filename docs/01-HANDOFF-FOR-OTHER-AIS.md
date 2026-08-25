@@ -2,7 +2,9 @@
 
 Read `00-ORIGINAL-PROMPT-AND-PROGRESS.md` first for the human’s words and the Word-brief facts. This file is **how to think and how to continue**.
 
-If you are a new model in this repo: you are continuing an orchestrated production. Do not restart from a blank “make a cool mercury website.” The art direction, story, and source plates already exist.
+If you are a new model in this repo: you are continuing an orchestrated production. Do not restart from a blank “make a cool mercury website.”
+
+**Stop. Read `README.md` then `docs/04-V3-PLAN.md`.** This handoff file still has useful recipes (S03 style lock, Imagine prefix, Photopea) but **§2 “no video” and the gilt-frame architecture are stale.** Video effects are allowed. The gilt `frame_front.png` app chrome is a **misread** of pear.no. The night `river_silver_v01.jpg` is the **wrong river**.
 
 ---
 
@@ -279,7 +281,15 @@ Do not commit 50MB PSDs if it will choke the repo; keep `masters/` gitignored an
 
 ## 10. Status snapshot (update this section when you finish a gate)
 
-**Last update:** 2026-08-26 — museum scroll engine is up.
+**Last update:** 2026-08-26 — **v3 plan is canonical** (`docs/04-V3-PLAN.md`, `README.md`). v2 gilt-frame engine is on `main` but the human rejected the frame model and the night-blob river. Do not polish those; replace them.
+
+**2026-08-26 v3 pack**
+
+- Human circled pear.no **left/right gutters** (not a wooden picture frame). Screenshot in `docs/references/pear-no-side-gutters-circled.png`.
+- Silver river = **paint mercury on the original SVG path** on S02 sluice/harbor and S03 valley river. `river_silver_v01.jpg` is a wrong extra landscape.
+- Opening must be: **drop falls a few seconds → scroll appears → camera moves to scroll → slow unroll → later**.
+- Invent new fall/approach plates. Don’t only Ken Burns six JPEGs.
+- Defects still open: drop PNG bite; A4 perspective paste; no motion-blur/DOF follow; ~1280 resolution.
 
 | Gate | Status |
 |---|---|
