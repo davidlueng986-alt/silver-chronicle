@@ -5,3 +5,5 @@ masters/
 *.local
 *.log
 .vite
+.wrangler
+.dev.vars
