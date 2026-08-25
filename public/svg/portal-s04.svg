@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <clipPath id="portal-s04">
+      <circle cx="800" cy="675" r="102"/>
+    </clipPath>
+  </defs>
+  <circle id="portal" cx="800" cy="675" r="102" fill="#FFFFFF"/>
+</svg>

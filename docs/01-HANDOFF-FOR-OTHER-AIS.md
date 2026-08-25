@@ -279,17 +279,24 @@ Do not commit 50MB PSDs if it will choke the repo; keep `masters/` gitignored an
 
 ## 10. Status snapshot (update this section when you finish a gate)
 
-**Last update:** workflow start — docs created, repo created, source JPEGs copied to `public/refs/`. Site not yet scaffolded. Art not yet edited.
+**Last update:** 2026-08-26 — museum scroll engine is up.
 
 | Gate | Status |
 |---|---|
-| Docs pushed | in progress at time of writing |
-| Vite+React+GSAP scaffold | not started |
-| Gate A art (S03 then S01) | not started |
-| Engine pin + 0–1 timeline | not started |
-| Gate B S03→S04 | not started |
-| Gate C remaining stills | not started |
-| Gate D website + Pages | not started |
+| Docs pushed | done (local; this file) |
+| Vite+React+GSAP scaffold | done — one sticky pin, 700vh stage, Lenis + ScrollTrigger scrub 0–1 |
+| Gate A art (S03 then S01) | v01 plates on disk (`public/art/desktop/silver_s0*_v01.jpg`) |
+| Engine pin + 0–1 timeline | done — local `http://localhost:5173/silver-chronicle/` |
+| Gate B S03→S04 | in engine (portal clip + dither); plates still ~1280 |
+| Gate C remaining stills | v01 stills in the timeline; not final restorations |
+| Gate D website + Pages | local engine only; not published |
+
+**2026-08-26 engine drop**
+
+- Source WhatsApp JPEGs moved off the Vite public root: `masters/refs/` (gitignored). Do **not** put them back in `public/`. Forbidden `rId60.jpg` must never ship in `dist/`.
+- Engine: `src/App.jsx` + scenes S01–S06, SVG tracers, grain, 5.3% frame. No per-scene pins. No video. No stage text.
+- QA hooks: `window.__lenis.scrollTo(y, { immediate: true })`, `window.__progress`.
+- Remaining defects: scrollbar hidden in this pass; rId60 removed from public in this pass; art resolution still ~1280; S01 pool still a bit “blob on dish,” not perfectly nested; S05 lower-panel hole; S06 silver is a bit button-like.
 
 When you complete a chunk, append a dated note here so the next model does not redo it.
 
