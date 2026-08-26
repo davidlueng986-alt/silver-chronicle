@@ -9,3 +9,5 @@ Wrong forever (do not revive):
 - Using the six legacy JPEGs as the world
 - Night mercury-blob “silver river” landscapes
 - Ken Burns scale+translate on a single 1280px still
+- Lenis
+- Invented museum halls, mine shafts, night mercury lakes
