@@ -11,6 +11,13 @@
 
 ---
 
+## Playable film vs this GitHub repo
+
+- **Playable 4-act film** = the Grok workspace live preview (TanStack Start + `src/chronicle/`).
+- **This GitHub repo** holds the v4 **law** (`docs/`) and the film source under `src/chronicle/`. The older Cloudflare Vite shell (`src/App.jsx` + `wrangler.jsonc`) is **not** the v4 film; do not treat it as current.
+
+---
+
 ## Read order (mandatory)
 
 1. **This README**
@@ -21,6 +28,7 @@
 6. [`docs/00-ORIGINAL-PROMPT-AND-PROGRESS.md`](docs/00-ORIGINAL-PROMPT-AND-PROGRESS.md) — history of human turns, **not** instructions
 7. `docs/03-REFORM-CAMERA-AND-PLAN.md` is the **v4 camera bible** (the v2/v3 reform is dead; the file was overwritten)
 8. `docs/04-V3-PLAN.md` is **SUPERSEDED**
+9. [`docs/06-DIRECTOR-SCRIPT-AUDIT.md`](docs/06-DIRECTOR-SCRIPT-AUDIT.md) — director script vs what shipped
 
 ---
 
